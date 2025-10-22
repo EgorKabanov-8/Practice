@@ -1,6 +1,6 @@
-from parser import getArticles
-from state import articles, current_article_index
-from keyboards import getArticle, navigation
+from app.parser import getArticles
+from app.state import articles, current_article_index
+from app.keyboards import getArticle, navigation
 
 from aiogram import Router, F
 from aiogram.types import Message
@@ -26,7 +26,7 @@ def postNoMd2(title: str, description: str) -> str:
     safe_title = noMd2(title)
     safe_description = noMd2(description)
 
-    return f"📰 <b>{safe_title}</b>\n\n{safe_description}"
+    return f"📰 *{safe_title}*\n\n{safe_description}"
 
 
 @rt.message(Command("start"))
@@ -53,13 +53,6 @@ async def startCmd(message: Message) -> None:
                 parse_mode="MarkdownV2",
                 reply_markup=getArticle(current_article_index, len(articles), article['link'])
             )
-        
-        await message.answer(
-            reply_markup=navigation(
-                has_prev=True,
-                has_next=current_article_index < len(articles) - 1,
-            ),
-        )
     else:
         await message.answer("❌ <b>Непредвиденная ошибка!</b>")
 
@@ -102,7 +95,6 @@ async def startKeyboardNavigation(message: Message) -> None:
         )
     await message.answer(
         reply_markup=navigation(
-            has_prev=True,
             has_next=current_article_index < len(articles) - 1,
         ),
     )

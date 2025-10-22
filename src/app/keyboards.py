@@ -8,23 +8,19 @@ from aiogram.types import (
 def getArticle(current_index, total_articles, article_url=None):
     buttons = []
     
-    row1 = []
+    row = []
     if current_index > 0:
-        row1.append(InlineKeyboardButton(text="⬅️", callback_data="article_prev"))
+        row.append(InlineKeyboardButton(text="⬅️", callback_data="article_prev"))
     
     if article_url:
-        row1.append(InlineKeyboardButton(text="Читать", url=article_url))
+        row.append(InlineKeyboardButton(text="Читать", url=article_url))
     else:
-        row1.append(InlineKeyboardButton(text="Читать", callback_data="read_more"))
+        row.append(InlineKeyboardButton(text="Читать", callback_data="read_more"))
 
     if current_index < total_articles - 1:
-        row1.append(InlineKeyboardButton(text="➡️", callback_data="article_next"))
+        row.append(InlineKeyboardButton(text="➡️", callback_data="article_next"))
     
-    buttons.append(row1)
-    
-    row2 = []
-    row2.append(InlineKeyboardButton(text="📖 Полный текст", callback_data=f"full_content_{current_index}"))
-    buttons.append(row2)
+    buttons.append(row)
 
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
